@@ -8,6 +8,41 @@ body {
     /* Weave controls: only edit these two values. */
     --weave-size: 100vw 100vh;
     --weave-position: calc(100% + 980px) 50%;
+    /* Text position controls: edit x/y nudges for each text group. */
+    --scroll-cue-top-nudge-x: 0px;
+    --scroll-cue-top-nudge-y: 0px;
+    --logo-caption-nudge-x: 0px;
+    --logo-caption-nudge-y: 0px;
+    --hero-story-block-nudge-x: 0px;
+    --hero-story-block-nudge-y: 0px;
+    --hero-story-title-nudge-x: 0px;
+    --hero-story-title-nudge-y: 2000px;
+    --hero-story-text-nudge-x: 0px;
+    --hero-story-text-nudge-y:2500px;
+    --panel-h2-nudge-x: 0px;
+    --panel-h2-nudge-y: 0px;
+    --arrival-90s-nudge-x: 0px;
+    --arrival-90s-nudge-y: 0px;
+    --info-section-heading-nudge-x: 0px;
+    --info-section-heading-nudge-y: 0px;
+    --info-row-nudge-x: 0px;
+    --info-row-nudge-y: 0px;
+    --info-heading-nudge-x: 0px;
+    --info-heading-nudge-y: 0px;
+    --info-text-nudge-x: 0px;
+    --info-text-nudge-y: 0px;
+    --arrival-gallery-mark-nudge-x: 0px;
+    --arrival-gallery-mark-nudge-y: 0px;
+    --arrival-gallery-header-nudge-x: 0px;
+    --arrival-gallery-header-nudge-y: 0px;
+    --arrival-gallery-copy-nudge-x: 0px;
+    --arrival-gallery-copy-nudge-y: 0px;
+    --arrival-gallery-sentence-nudge-x: 0px;
+    --arrival-gallery-sentence-nudge-y: 0px;
+    --arrival-gallery-caption-nudge-x: 0px;
+    --arrival-gallery-caption-nudge-y: 0px;
+    --logo-tooltip-nudge-x: 0px;
+    --logo-tooltip-nudge-y: 0px;
 
     margin: 0;
     position: relative;
@@ -26,6 +61,18 @@ body {
 
 /* First viewport section that holds the scroll prompt under the logo. */
 .hero {
+    /* Hero text controls: edit these values to adjust position/style. */
+    --hero-story-left: 4%;
+    --hero-story-bottom: 8%;
+    --hero-story-width: 1000px;
+    --hero-story-color: #355a84;
+    --hero-caption-line-height: 1.15;
+    --hero-story-title-size: 50pt;
+    --hero-story-text-size: 50pt;
+    --logo-size: 15%;
+    --logo-position-x: 5%;
+    --logo-position-y: 5%;
+
     height: 100vh;
     position: relative;
     display: flex;
@@ -33,8 +80,8 @@ body {
     align-items: flex-start;
     padding-top: 90vh;
     background-image: url("images/habi-logo3.png");
-    background-size: 15% auto;
-    background-position: 5% 5%;
+    background-size: var(--logo-size) auto;
+    background-position: var(--logo-position-x) var(--logo-position-y);
     background-repeat: no-repeat;
     background-attachment: scroll;
 }
@@ -43,12 +90,50 @@ body {
     /* Caption width control: edit this value. */
     --caption-width: 1000px;
     position: absolute;
-    bottom: 10%;
-    left: 4%;
+    bottom: calc(10% + var(--logo-caption-nudge-y));
+    left: calc(4% + var(--logo-caption-nudge-x));
     margin: 0;
     width: var(--caption-width);
     color: #355a84;
     font-size: 75pt;
+    line-height: var(--hero-caption-line-height);
+}
+
+.logo-hover-hitbox {
+    position: absolute;
+    top: var(--logo-position-y);
+    left: var(--logo-position-x);
+    width: var(--logo-size);
+    aspect-ratio: 1 / 1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.logo-tooltip {
+    position: absolute;
+    top: calc(100% + 0.5rem + var(--logo-tooltip-nudge-y));
+    left: calc(50% + var(--logo-tooltip-nudge-x));
+    transform: translate(-50%, -6px);
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.95);
+    color: #355a84;
+    border: 1px solid rgba(53, 90, 132, 0.3);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-size: 20pt;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo-hover-hitbox:hover .logo-tooltip,
+.logo-hover-hitbox:focus-visible .logo-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 /* Foreground "scroll down" prompt styling. */
@@ -66,14 +151,49 @@ body {
 
 .scroll-cue-top {
     position: absolute;
-    left: 50%;
-    top: calc(100vh - 4rem);
+    left: calc(50% + var(--scroll-cue-top-nudge-x));
+    top: calc(100vh - 4rem + var(--scroll-cue-top-nudge-y));
     transform: translateX(-50%);
+}
+
+.hero-story-block {
+    position: absolute;
+    bottom: calc(var(--hero-story-bottom) + var(--hero-story-block-nudge-y));
+    left: calc(var(--hero-story-left) + var(--hero-story-block-nudge-x));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: min(64vw, var(--hero-story-width));
+}
+
+.hero-story-title {
+    margin: 0;
+    color: var(--hero-story-color);
+    text-align: left;
+    font-size: var(--hero-story-title-size);
+    font-weight: 400;
+    line-height: var(--hero-caption-line-height);
+    position: relative;
+    left: var(--hero-story-title-nudge-x);
+    top: var(--hero-story-title-nudge-y);
+}
+
+.hero-story-text {
+    margin: 0;
+    color: var(--hero-story-color);
+    text-align: left;
+    font-size: var(--hero-story-text-size);
+    line-height: var(--hero-caption-line-height);
+    position: relative;
+    left: var(--hero-story-text-nudge-x);
+    top: var(--hero-story-text-nudge-y);
 }
 
 /* Empty full-screen spacer between content panels. */
 .spacer {
     height: 100vh;
+    padding: 32px 20px;
 }
 
 /* Main content panel section styling. */
@@ -84,6 +204,10 @@ body {
     color: #111111;
     padding: 32px 20px;
     box-shadow: 0 0 48px rgba(0, 0, 0, 0.2);
+}
+
+.bridge-panel {
+    min-height: 100vh;
 }
 
 /* Constrain and center readable panel content. */
@@ -102,6 +226,52 @@ body {
     /* Add font-family/font-size here to style panel headings specifically. */
     white-space: nowrap;
     padding-left: 10%;
+    position: relative;
+    left: var(--panel-h2-nudge-x);
+    top: var(--panel-h2-nudge-y);
+}
+
+.arrival-90s {
+    margin: 0;
+    padding-left: 10%;
+    text-align: left;
+    font-size: clamp(120px, 16vw, 380px);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 0.86;
+    color: rgba(17, 17, 17, 0.2);
+    position: relative;
+    left: var(--arrival-90s-nudge-x);
+    top: var(--arrival-90s-nudge-y);
+}
+
+.arrival-heading-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 0 0 1.2rem;
+}
+
+.arrival-heading-row .arrival-90s {
+    flex: 1 1 auto;
+}
+
+.arrival-info-group {
+    width: 33.333%;
+    margin-left: auto;
+    padding-right: 4%;
+}
+
+.arrival-info-group .info-section-heading {
+    width: 100%;
+    margin: 0;
+    padding-right: 0;
+}
+
+.arrival-info-group .info-row {
+    width: 100%;
+    margin: 1rem 0 0;
+    padding-right: 0;
 }
 
 .info-section-heading {
@@ -110,8 +280,11 @@ body {
     padding-right: 4%;
     text-align: left;
     font-size: 30pt;
-    font-weight: 500;
+    font-weight: 800;
     letter-spacing: 0.08em;
+    position: relative;
+    left: var(--info-section-heading-nudge-x);
+    top: var(--info-section-heading-nudge-y);
 }
 
 .info-row {
@@ -125,6 +298,9 @@ body {
     padding: 1.25rem 2rem;
     padding-right: 4%;
     border-radius: 12px;
+    position: relative;
+    left: var(--info-row-nudge-x);
+    top: var(--info-row-nudge-y);
 }
 
 .info-heading {
@@ -135,12 +311,211 @@ body {
     font-weight: 100;
     letter-spacing: 0.08em;
     line-height: 1.2;
+    position: relative;
+    left: var(--info-heading-nudge-x);
+    top: var(--info-heading-nudge-y);
 }
 
 .info-text {
     margin: 0;
     text-align: left;
     line-height: 1.2;
+    position: relative;
+    left: var(--info-text-nudge-x);
+    top: var(--info-text-nudge-y);
+}
+
+.arrival-gallery-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.arrival-gallery-row.remix-text-only {
+    justify-content: flex-start;
+}
+
+.arrival-gallery-row.remix-text-only .arrival-gallery-heading {
+    width: 72%;
+    min-width: 0;
+    margin-left: auto;
+    padding-right: 4%;
+}
+
+.arrival-gallery-heading {
+    /* Gallery heading controls: edit these to restyle quote + title. */
+    --arrival-heading-width: 18%;
+    --arrival-heading-min-width: 170px;
+    --arrival-mark-color: #111111;
+    --arrival-mark-size: 40pt;
+    --arrival-heading-color: #111111;
+    --arrival-heading-size: 24pt;
+    --arrival-heading-weight: 700;
+    --arrival-heading-tracking: 0.08em;
+    --arrival-copy-offset: 10%;
+
+    width: var(--arrival-heading-width);
+    min-width: var(--arrival-heading-min-width);
+    text-align: left;
+}
+
+.arrival-gallery-mark {
+    margin: 0 0 0.35rem;
+    color: var(--arrival-mark-color);
+    font-size: var(--arrival-mark-size);
+    font-weight: 500;
+    line-height: 0.7;
+    position: relative;
+    left: var(--arrival-gallery-mark-nudge-x);
+    top: var(--arrival-gallery-mark-nudge-y);
+}
+
+.arrival-gallery-header {
+    margin: 0;
+    color: var(--arrival-heading-color);
+    text-align: left;
+    font-size: var(--arrival-heading-size);
+    font-weight: var(--arrival-heading-weight);
+    letter-spacing: var(--arrival-heading-tracking);
+    line-height: 1;
+    position: relative;
+    left: var(--arrival-gallery-header-nudge-x);
+    top: var(--arrival-gallery-header-nudge-y);
+}
+
+.arrival-gallery-copy {
+    margin-top: var(--arrival-copy-offset);
+    display: flex;
+    flex-direction: column;
+    row-gap: 20%;
+    position: relative;
+    left: var(--arrival-gallery-copy-nudge-x);
+    top: var(--arrival-gallery-copy-nudge-y);
+}
+
+.arrival-gallery-sentence {
+    margin: 0;
+    color: inherit;
+    text-align: left;
+    font-size: inherit;
+    line-height: 1.2;
+    letter-spacing: normal;
+    position: relative;
+    left: var(--arrival-gallery-sentence-nudge-x);
+    top: var(--arrival-gallery-sentence-nudge-y);
+}
+
+.arrival-gallery {
+    width: 72%;
+    margin: 0;
+    padding-right: 4%;
+    column-count: 3;
+    column-gap: 1rem;
+}
+
+.arrival-gallery-item {
+    position: relative;
+    margin: 0 0 1rem;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    border: 0.45rem solid #ffffff;
+    outline: 1px solid rgba(17, 17, 17, 0.14);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.arrival-gallery-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(1);
+    opacity: 1;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.arrival-gallery-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 1rem;
+    color: #111111;
+    background: rgba(255, 255, 255, 0.96);
+    text-align: center;
+    font-size: 12pt;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: translate(var(--arrival-gallery-caption-nudge-x), var(--arrival-gallery-caption-nudge-y));
+}
+
+.arrival-gallery-item:hover .arrival-gallery-image,
+.arrival-gallery-item:focus-within .arrival-gallery-image {
+    transform: scale(1.03);
+    opacity: 0;
+}
+
+.arrival-gallery-item:hover .arrival-gallery-caption,
+.arrival-gallery-item:focus-within .arrival-gallery-caption {
+    opacity: 1;
+}
+
+.arrival-gallery-item:nth-child(3n + 2) {
+    margin-top: 0.35rem;
+}
+
+.arrival-gallery-item:nth-child(3n) {
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 980px) {
+    .arrival-gallery-row {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1rem;
+    }
+
+    .arrival-gallery-heading {
+        width: 92%;
+        min-width: 0;
+        padding-right: 4%;
+    }
+
+    .arrival-gallery {
+        width: 92%;
+        column-count: 2;
+    }
+
+    .arrival-gallery-row.remix-text-only .arrival-gallery-heading {
+        width: 92%;
+    }
+}
+
+@media (max-width: 640px) {
+    .arrival-gallery-heading {
+        width: 100%;
+        padding-right: 0;
+        --arrival-mark-size: 32pt;
+        --arrival-heading-size: 20pt;
+    }
+
+    .arrival-gallery {
+        column-count: 1;
+        padding-right: 0;
+    }
+
+    .arrival-gallery-row.remix-text-only .arrival-gallery-heading {
+        width: 100%;
+        padding-right: 0;
+    }
 }
 
 /* Hidden initial state for scroll-reveal elements. */
