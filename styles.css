@@ -1,0 +1,167 @@
+/* Apply consistent box sizing for all elements. */
+* {
+    box-sizing: border-box;
+}
+
+/* Set global page sizing, typography, and fixed gif background. */
+body {
+    /* Weave controls: only edit these two values. */
+    --weave-size: 100vw 100vh;
+    --weave-position: calc(100% + 980px) 50%;
+
+    margin: 0;
+    position: relative;
+    padding-top: 100vh;
+    min-height: 400vh;
+    /* Change the default font for the whole page here. */
+    font-family: sans-serif;
+    color: #000;
+    background-color: white;
+    background-image: url("images/habi-weave.svg");
+    background-size: var(--weave-size);
+    background-repeat: no-repeat;
+    background-position: var(--weave-position);
+    background-attachment: fixed;
+}
+
+/* First viewport section that holds the scroll prompt under the logo. */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 90vh;
+    background-image: url("images/habi-logo3.png");
+    background-size: 15% auto;
+    background-position: 5% 5%;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+.logo-caption {
+    /* Caption width control: edit this value. */
+    --caption-width: 1000px;
+    position: absolute;
+    bottom: 10%;
+    left: 4%;
+    margin: 0;
+    width: var(--caption-width);
+    color: #355a84;
+    font-size: 75pt;
+}
+
+/* Foreground "scroll down" prompt styling. */
+.scroll-cue {
+    margin: 0;
+    color: #c29838;
+    /* Change "scroll down" text size here. */
+    font-size: 18pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(255, 255, 237, 0.65);
+    pointer-events: none;
+    animation: fadePulse 1.8s ease-in-out infinite;
+}
+
+.scroll-cue-top {
+    position: absolute;
+    left: 50%;
+    top: calc(100vh - 4rem);
+    transform: translateX(-50%);
+}
+
+/* Empty full-screen spacer between content panels. */
+.spacer {
+    height: 100vh;
+}
+
+/* Main content panel section styling. */
+.lower-panel {
+    min-height: 200vh;
+    background: #f2f0ef;
+    border-radius: 32px 32px 0 0;
+    color: #111111;
+    padding: 32px 20px;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.2);
+}
+
+/* Constrain and center readable panel content. */
+.panel-content {
+    max-width: 0 0 900px;
+    margin: 0 auto;
+    text-align: center;
+    /* Change panel text size here (applies to text inside panels). */
+    font-size: 37.5pt;
+}
+
+/* Heading spacing inside panel content. */
+.panel-content h2 {
+    margin: 0 0 12px;
+    text-align: left;
+    /* Add font-family/font-size here to style panel headings specifically. */
+    white-space: nowrap;
+    padding-left: 10%;
+}
+
+.info-section-heading {
+    width: 33.333%;
+    margin: 3rem 0 0 auto;
+    padding-right: 4%;
+    text-align: left;
+    font-size: 30pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    width: 33.333%;
+    margin-left: auto;
+    padding: 1.25rem 2rem;
+    padding-right: 4%;
+    border-radius: 12px;
+}
+
+.info-heading {
+    margin: 0;
+    min-width: auto;
+    text-align: left;
+    font-size: 30pt;
+    font-weight: 100;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+}
+
+.info-text {
+    margin: 0;
+    text-align: left;
+    line-height: 1.2;
+}
+
+/* Hidden initial state for scroll-reveal elements. */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 4s ease, transform 5s ease;
+}
+
+/* Visible state applied when reveal elements enter viewport. */
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadePulse {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+    50% {
+        opacity: 1;
+    }
+}

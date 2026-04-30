@@ -1,0 +1,71 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>habi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 class="scroll-cue scroll-cue-top">scroll down</h1>
+    <section class="hero">
+        <p class="logo-caption">Weaving Filipino American identity in the Bay Area through fashion, memory, and self expression.</p>
+        <h1 class="scroll-cue">scroll down</h1>
+    </section>
+    <section class="spacer"></section>
+    <section class="lower-panel">
+        <div class="panel-content">
+            <h2 class="reveal">ARRIVAL. ADAPTATION. RESPECT.</h2>
+            <h3 class="reveal info-section-heading">DETAILS</h3>
+            <div class="info-row reveal">
+                <h3 class="info-heading">INFO</h3>
+                <p class="info-text">This panel sits one full page below the hero.</p>
+            </div>
+        </div>
+    </section>
+    <section class="spacer"></section>
+    <section class="lower-panel">
+        <div class="panel-content">
+            <h2 class="reveal">REMIX. REPRESENT. REIMAGINE.</h2>
+            <p class="reveal">This panel sits two full pages lower than the top section.</p>
+        </div>
+    </section>
+    <script>
+        // Slow down wheel/trackpad scrolling by reducing applied delta.
+        const scrollSlowFactor = 0.35;
+        window.addEventListener(
+            "wheel",
+            (event) => {
+                event.preventDefault();
+                window.scrollBy({
+                    top: event.deltaY * scrollSlowFactor,
+                    behavior: "auto"
+                });
+            },
+            { passive: false }
+        );
+
+        // Select all elements that should animate into view on scroll.
+        const revealElements = document.querySelectorAll(".reveal");
+
+        // Watch elements and toggle visibility class based on viewport intersection.
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                // Process each observed element whenever scroll position changes.
+                entries.forEach((entry) => {
+                    // Show element when in view.
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                    } else {
+                        // Hide element when scrolled away.
+                        entry.target.classList.remove("show");
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        // Start observing each reveal element.
+        revealElements.forEach((element) => revealObserver.observe(element));
+    </script>
+</body>
+</html>
