@@ -1,14 +1,12 @@
-/* Apply consistent box sizing for all elements. */
+/* Global reset */
 * {
     box-sizing: border-box;
 }
 
-/* Set global page sizing, typography, and fixed gif background. */
+/* Page-wide variables and base page styles */
 body {
-    /* Weave controls: only edit these two values. */
     --weave-size: 100vw 100vh;
-    --weave-position: calc(100% + 980px) 50%;
-    /* Text position controls: edit x/y nudges for each text group. */
+    --weave-position: 50vw center;
     --scroll-cue-top-nudge-x: 0px;
     --scroll-cue-top-nudge-y: 0px;
     --logo-caption-nudge-x: 0px;
@@ -16,9 +14,9 @@ body {
     --hero-story-block-nudge-x: 0px;
     --hero-story-block-nudge-y: 0px;
     --hero-story-title-nudge-x: 0px;
-    --hero-story-title-nudge-y: 2000px;
+    --hero-story-title-nudge-y: 0px;
     --hero-story-text-nudge-x: 0px;
-    --hero-story-text-nudge-y:2500px;
+    --hero-story-text-nudge-y: 0px;
     --panel-h2-nudge-x: 0px;
     --panel-h2-nudge-y: 0px;
     --arrival-90s-nudge-x: 0px;
@@ -46,22 +44,30 @@ body {
 
     margin: 0;
     position: relative;
+    z-index: 0;
     padding-top: 100vh;
     min-height: 400vh;
-    /* Change the default font for the whole page here. */
     font-family: sans-serif;
     color: #000;
     background-color: white;
+}
+
+/* First-screen weave background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100vh;
+    pointer-events: none;
     background-image: url("images/habi-weave.svg");
     background-size: var(--weave-size);
     background-repeat: no-repeat;
     background-position: var(--weave-position);
-    background-attachment: fixed;
 }
 
-/* First viewport section that holds the scroll prompt under the logo. */
+/* Hero section and logo */
 .hero {
-    /* Hero text controls: edit these values to adjust position/style. */
     --hero-story-left: 4%;
     --hero-story-bottom: 8%;
     --hero-story-width: 1000px;
@@ -69,7 +75,7 @@ body {
     --hero-caption-line-height: 1.15;
     --hero-story-title-size: 50pt;
     --hero-story-text-size: 50pt;
-    --logo-size: 15%;
+    --logo-size: 30%;
     --logo-position-x: 5%;
     --logo-position-y: 5%;
 
@@ -79,15 +85,10 @@ body {
     justify-content: center;
     align-items: flex-start;
     padding-top: 90vh;
-    background-image: url("images/habi-logo3.png");
-    background-size: var(--logo-size) auto;
-    background-position: var(--logo-position-x) var(--logo-position-y);
-    background-repeat: no-repeat;
-    background-attachment: scroll;
+    background: transparent;
 }
 
 .logo-caption {
-    /* Caption width control: edit this value. */
     --caption-width: 1000px;
     position: absolute;
     bottom: calc(10% + var(--logo-caption-nudge-y));
@@ -99,6 +100,7 @@ body {
     line-height: var(--hero-caption-line-height);
 }
 
+/* Logo hover tooltip */
 .logo-hover-hitbox {
     position: absolute;
     top: var(--logo-position-y);
@@ -136,11 +138,10 @@ body {
     transform: translate(-50%, 0);
 }
 
-/* Foreground "scroll down" prompt styling. */
+/* Scroll cue */
 .scroll-cue {
     margin: 0;
     color: #c29838;
-    /* Change "scroll down" text size here. */
     font-size: 18pt;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -156,6 +157,7 @@ body {
     transform: translateX(-50%);
 }
 
+/* Intro story text on the hero */
 .hero-story-block {
     position: absolute;
     bottom: calc(var(--hero-story-bottom) + var(--hero-story-block-nudge-y));
@@ -165,6 +167,14 @@ body {
     align-items: flex-start;
     gap: 0;
     width: min(64vw, var(--hero-story-width));
+}
+
+.hero-story-fade {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
 }
 
 .hero-story-title {
@@ -190,40 +200,107 @@ body {
     top: var(--hero-story-text-nudge-y);
 }
 
-/* Empty full-screen spacer between content panels. */
+/* New panel directly under the first full-page hero */
+.intro-panel {
+    --intro-panel-min-height: 100vh;
+    --intro-panel-width: min(82vw, 1180px);
+    --intro-panel-padding: clamp(32px, 6vw, 96px);
+    --intro-panel-content-x: 0px;
+    --intro-panel-content-y: 0px;
+    --intro-panel-logo-width: clamp(160px, 22vw, 340px);
+    --intro-panel-logo-nudge-x: 0px;
+    --intro-panel-logo-nudge-y: 0px;
+    --intro-panel-caption-width: min(100%, 1000px);
+    --intro-panel-caption-size: clamp(30pt, 5vw, 72pt);
+    --intro-panel-story-left: 4%;
+    --intro-panel-story-bottom: 8%;
+
+    min-height: var(--intro-panel-min-height);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--intro-panel-padding);
+    color: #8b3a34;
+    background: #f2f0ef;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.2);
+}
+
+.intro-panel-content {
+    width: var(--intro-panel-width);
+    transform: translate(var(--intro-panel-content-x), var(--intro-panel-content-y));
+}
+
+.intro-panel-logo {
+    display: block;
+    width: var(--intro-panel-logo-width);
+    height: auto;
+    margin: 0 0 clamp(1.5rem, 3vw, 3rem);
+    transform: translate(var(--intro-panel-logo-nudge-x), var(--intro-panel-logo-nudge-y));
+}
+
+.intro-panel-caption {
+    margin: 0 0 clamp(3rem, 7vw, 7rem);
+    width: var(--intro-panel-caption-width);
+    color: #355a84;
+    font-size: var(--intro-panel-caption-size);
+    line-height: 1.1;
+}
+
+.intro-panel .hero-story-block {
+    bottom: calc(var(--intro-panel-story-bottom) + var(--hero-story-block-nudge-y));
+    left: calc(var(--intro-panel-story-left) + var(--hero-story-block-nudge-x));
+}
+
+/* Full-screen spacer and transition copy */
 .spacer {
     height: 100vh;
     padding: 32px 20px;
 }
 
-/* Main content panel section styling. */
+.transition-spacer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transition-text {
+    margin: 0;
+    width: min(82vw, 1200px);
+    color: #355a84;
+    text-align: center;
+    font-size: clamp(22pt, 3.2vw, 48pt);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+/* Main content panel shell */
 .lower-panel {
     min-height: 200vh;
     background: #f2f0ef;
     border-radius: 32px 32px 0 0;
-    color: #111111;
+    color: #8b3a34;
     padding: 32px 20px;
     box-shadow: 0 0 48px rgba(0, 0, 0, 0.2);
 }
 
 .bridge-panel {
-    min-height: 100vh;
+    min-height: 200vh;
 }
 
-/* Constrain and center readable panel content. */
+/* Panel headings and layout */
 .panel-content {
     max-width: 0 0 900px;
     margin: 0 auto;
     text-align: center;
-    /* Change panel text size here (applies to text inside panels). */
     font-size: 37.5pt;
 }
 
-/* Heading spacing inside panel content. */
 .panel-content h2 {
     margin: 0 0 12px;
     text-align: left;
-    /* Add font-family/font-size here to style panel headings specifically. */
     white-space: nowrap;
     padding-left: 10%;
     position: relative;
@@ -274,6 +351,7 @@ body {
     padding-right: 0;
 }
 
+/* Info column inside each panel */
 .info-section-heading {
     width: 33.333%;
     margin: 3rem 0 0 auto;
@@ -325,12 +403,17 @@ body {
     top: var(--info-text-nudge-y);
 }
 
+/* Gallery quote and supporting copy */
 .arrival-gallery-row {
     display: flex;
     align-items: flex-start;
     justify-content: flex-end;
     gap: 1.5rem;
     margin-top: 1.5rem;
+}
+
+.arrival-gallery-row:not(.remix-text-only) {
+    margin-top: clamp(10rem, 30vh, 26rem);
 }
 
 .arrival-gallery-row.remix-text-only {
@@ -345,7 +428,6 @@ body {
 }
 
 .arrival-gallery-heading {
-    /* Gallery heading controls: edit these to restyle quote + title. */
     --arrival-heading-width: 18%;
     --arrival-heading-min-width: 170px;
     --arrival-mark-color: #111111;
@@ -407,12 +489,18 @@ body {
     top: var(--arrival-gallery-sentence-nudge-y);
 }
 
+/* Image gallery layout */
 .arrival-gallery {
     width: 72%;
     margin: 0;
     padding-right: 4%;
     column-count: 3;
     column-gap: 1rem;
+}
+
+/* First-panel square image thumbnails */
+.first-panel-gallery {
+    overflow: visible;
 }
 
 .arrival-gallery-item {
@@ -429,6 +517,12 @@ body {
     overflow: hidden;
 }
 
+.first-panel-gallery .arrival-gallery-item {
+    aspect-ratio: 1 / 1;
+    cursor: zoom-in;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
 .arrival-gallery-image {
     display: block;
     width: 100%;
@@ -438,6 +532,12 @@ body {
     transition: transform 0.35s ease, opacity 0.35s ease;
 }
 
+.first-panel-gallery .arrival-gallery-image {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gallery image captions and hover states */
 .arrival-gallery-caption {
     position: absolute;
     inset: 0;
@@ -457,14 +557,50 @@ body {
     transform: translate(var(--arrival-gallery-caption-nudge-x), var(--arrival-gallery-caption-nudge-y));
 }
 
+.first-panel-gallery .arrival-gallery-caption {
+    inset: auto 0 0;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-height: 38%;
+    z-index: 2;
+    pointer-events: none;
+    color: #ffffff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent);
+    text-align: left;
+    opacity: 0;
+}
+
 .arrival-gallery-item:hover .arrival-gallery-image,
-.arrival-gallery-item:focus-within .arrival-gallery-image {
+.arrival-gallery-item:focus-visible .arrival-gallery-image {
     transform: scale(1.03);
     opacity: 0;
 }
 
 .arrival-gallery-item:hover .arrival-gallery-caption,
-.arrival-gallery-item:focus-within .arrival-gallery-caption {
+.arrival-gallery-item:focus-visible .arrival-gallery-caption {
+    opacity: 1;
+}
+
+.first-panel-gallery .arrival-gallery-item:hover,
+.first-panel-gallery .arrival-gallery-item:focus-visible {
+    z-index: 10;
+    overflow: visible;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+.first-panel-gallery .arrival-gallery-item:hover .arrival-gallery-image,
+.first-panel-gallery .arrival-gallery-item:focus-visible .arrival-gallery-image {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.first-panel-gallery .arrival-gallery-item:hover .arrival-gallery-caption,
+.first-panel-gallery .arrival-gallery-item:focus-visible .arrival-gallery-caption {
     opacity: 1;
 }
 
@@ -476,61 +612,332 @@ body {
     margin-top: 0.75rem;
 }
 
-@media (max-width: 980px) {
+/* Hover image preview that pops out from thumbnails */
+body.gallery-modal-open {
+    overflow: hidden;
+}
+
+.gallery-hover-preview {
+    --hover-preview-width: 62vw;
+    --hover-preview-max-width: 900px;
+    --hover-preview-max-height: 74vh;
+
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.gallery-hover-preview.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gallery-hover-preview-image {
+    position: fixed;
+    left: var(--preview-left, 50vw);
+    top: var(--preview-top, 50vh);
+    display: block;
+    width: var(--preview-width, min(var(--hover-preview-width), var(--hover-preview-max-width)));
+    height: auto;
+    max-width: var(--hover-preview-width);
+    max-height: var(--hover-preview-max-height);
+    object-fit: contain;
+    filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.38));
+    transform: translate(-50%, -50%) scale(0.32);
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+.gallery-hover-preview.show .gallery-hover-preview-image {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Clicked image detail overlay */
+body.gallery-modal-open > :not(.gallery-modal) {
+    filter: blur(9px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.gallery-modal[hidden] {
+    display: none;
+}
+
+.gallery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 64px);
+}
+
+.gallery-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgba(242, 240, 239, 0.62);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    cursor: pointer;
+}
+
+.gallery-modal-panel {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    width: min(96vw, 1680px);
+    max-height: 94vh;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32);
+}
+
+.gallery-modal-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(32px, 5vw, 80px);
+    text-align: left;
+}
+
+.gallery-modal-title {
+    margin: 0;
+    color: #8b3a34;
+    font-size: clamp(30pt, 4vw, 58pt);
+    line-height: 1;
+}
+
+.gallery-modal-description {
+    margin: 0;
+    color: #355a84;
+    font-size: clamp(16pt, 2vw, 24pt);
+    line-height: 1.35;
+}
+
+.gallery-modal-media {
+    margin: 0;
+    height: min(86vh, 980px);
+    background: #111111;
+}
+
+.gallery-modal-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Tablet, laptop, and desktop responsive rules */
+@media (min-width: 768px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    nav,
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    nav ul,
+    .navbar ul,
+    .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: clamp(1rem, 2vw, 2rem);
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .hero {
+        --logo-size: clamp(96px, 15vw, 180px);
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .logo-caption {
+        width: min(88%, var(--caption-width));
+        font-size: clamp(44pt, 7vw, 75pt);
+    }
+
+    .hero-story-block {
+        width: min(72%, var(--hero-story-width));
+    }
+
+    .lower-panel {
+        width: 100%;
+        padding-inline: clamp(24px, 4vw, 64px);
+    }
+
+    .panel-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .arrival-heading-row,
+    .arrival-gallery-row {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .arrival-info-group {
+        flex: 0 1 42%;
+        width: auto;
+        min-width: 260px;
+        padding-right: 0;
+    }
+
+    .info-row {
+        width: 100%;
+        padding-inline: clamp(1rem, 2vw, 2rem);
+    }
+}
+
+/* Tablet layout */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .arrival-heading-row {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .panel-content h2,
+    .arrival-90s {
+        padding-left: 0;
+    }
+
+    .arrival-info-group {
+        width: 100%;
+        min-width: 0;
+    }
+
     .arrival-gallery-row {
         flex-direction: column;
-        align-items: flex-end;
-        gap: 1rem;
+        align-items: stretch;
+        gap: 1.5rem;
     }
 
     .arrival-gallery-heading {
-        width: 92%;
+        width: 100%;
         min-width: 0;
-        padding-right: 4%;
+        padding-right: 0;
     }
 
     .arrival-gallery {
-        width: 92%;
+        width: 100%;
+        padding-right: 0;
         column-count: 2;
     }
 
     .arrival-gallery-row.remix-text-only .arrival-gallery-heading {
-        width: 92%;
+        width: 100%;
+        padding-right: 0;
     }
 }
 
-@media (max-width: 640px) {
+/* Laptop layout */
+@media (min-width: 1024px) and (max-width: 1439px) {
+    .panel-content {
+        font-size: clamp(26pt, 3.2vw, 37.5pt);
+    }
+
+    .arrival-heading-row {
+        gap: clamp(1rem, 3vw, 3rem);
+    }
+
     .arrival-gallery-heading {
-        width: 100%;
-        padding-right: 0;
-        --arrival-mark-size: 32pt;
-        --arrival-heading-size: 20pt;
+        --arrival-heading-width: 24%;
+        --arrival-heading-min-width: 220px;
     }
 
     .arrival-gallery {
-        column-count: 1;
+        width: 68%;
         padding-right: 0;
+        column-count: 3;
+        column-gap: clamp(0.75rem, 1.4vw, 1.25rem);
     }
 
     .arrival-gallery-row.remix-text-only .arrival-gallery-heading {
-        width: 100%;
+        width: 72%;
         padding-right: 0;
     }
 }
 
-/* Hidden initial state for scroll-reveal elements. */
+/* Large desktop layout */
+@media (min-width: 1440px) {
+    .panel-content {
+        width: min(100%, 1680px);
+        font-size: clamp(32pt, 2.6vw, 44pt);
+    }
+
+    .arrival-gallery-row {
+        gap: clamp(1.5rem, 2vw, 3rem);
+    }
+
+    .arrival-gallery-heading {
+        --arrival-heading-width: 22%;
+        --arrival-heading-min-width: 280px;
+    }
+
+    .arrival-gallery {
+        width: 70%;
+        padding-right: 0;
+        column-count: 3;
+        column-gap: clamp(1rem, 1.25vw, 1.75rem);
+    }
+
+    .arrival-gallery-row.remix-text-only .arrival-gallery-heading {
+        width: 68%;
+        padding-right: 0;
+    }
+}
+
+/* Fade-in reveal animation */
 .reveal {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 4s ease, transform 5s ease;
 }
 
-/* Visible state applied when reveal elements enter viewport. */
 .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
 
+/* Scroll cue keeps its horizontal centering while fading in */
+.scroll-cue-top.reveal {
+    animation: none;
+    transform: translateX(-50%) translateY(28px);
+}
+
+.scroll-cue-top.reveal.show {
+    animation: fadePulse 1.8s ease-in-out 4s infinite;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Scroll cue pulse */
 @keyframes fadePulse {
     0%,
     100% {
